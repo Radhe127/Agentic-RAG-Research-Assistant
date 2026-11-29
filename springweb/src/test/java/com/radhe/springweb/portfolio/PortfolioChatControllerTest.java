@@ -68,6 +68,25 @@ class PortfolioChatControllerTest {
     }
 
     @Test
+    void groundsProfileQuestionsInPublicFacts() throws Exception {
+        when(model.call(any(Prompt.class))).thenReturn(
+                new ChatResponse(List.of(new Generation(new AssistantMessage("He studies computer science."))))
+        );
+
+        mvc.perform(post("/api/portfolio/chat")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"question":"Where does Radheshyam study?"}
+                                """))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.projectIds").isEmpty());
+
+        verify(model).call(argThat((Prompt prompt) ->
+                prompt.getSystemMessage().getText().contains("United Institute of Technology, Prayagraj")
+                && prompt.getSystemMessage().getText().contains("Codveda Technologies")));
+    }
+
+    @Test
     void keepsExistingChatRoutesProtectedAndRejectsBlankQuestions() throws Exception {
         mvc.perform(get("/api/chat/sessions")).andExpect(status().isForbidden());
         mvc.perform(post("/api/chat/send")

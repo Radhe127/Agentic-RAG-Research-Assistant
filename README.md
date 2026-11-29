@@ -101,7 +101,7 @@ Frontend runs on `http://localhost:5173`.
 ## Portfolio guest chat
 
 The portfolio integration uses a separate, stateless endpoint that retrieves relevant
-public project notes and answers with the existing Spring AI model. Guest requests do
+public profile and project notes and answers with the existing Spring AI model. Guest requests do
 not create accounts or save conversation history. The standalone chat requires JWT
 authentication.
 
@@ -133,6 +133,7 @@ Content-Type: application/json
 The response contains an `answer` string and a `projectIds` array of related project
 IDs. Update `springweb/src/main/resources/portfolio-projects.json` when the
 portfolio changes. Keep its IDs aligned with the portfolio's `src/config.js`.
+Update `springweb/src/main/resources/portfolio-profile.txt` when public profile information changes.
 
 ## Security notes
 

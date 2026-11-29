@@ -7,6 +7,7 @@ import org.springframework.core.io.ClassPathResource;
 import org.springframework.stereotype.Component;
 
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import java.util.Comparator;
 import java.util.List;
@@ -19,17 +20,27 @@ import java.util.stream.Collectors;
 class PortfolioKnowledge {
 
     private final List<Project> projects;
+    private final String profile;
 
     PortfolioKnowledge(ObjectMapper mapper) throws IOException {
+        this.profile = new ClassPathResource("portfolio-profile.txt").getContentAsString(StandardCharsets.UTF_8).strip();
         try (var input = new ClassPathResource("portfolio-projects.json").getInputStream()) {
             this.projects = List.copyOf(mapper.readValue(input, new TypeReference<List<Project>>() {}));
         }
     }
 
+    String profile() {
+        return profile;
+    }
+
+    List<Project> projects() {
+        return projects;
+    }
+
     List<Project> findProjects(String question, String previousQuestion) {
         Set<String> terms = words(question);
         Set<String> previousTerms = words(previousQuestion);
-        var ranked = projects.stream()
+        return projects.stream()
                 .map(project -> new Match(project, project.score(terms), project.score(previousTerms)))
                 .filter(match -> match.score() > 0 || match.previousScore() > 0)
                 .sorted(Comparator.comparingInt(Match::score).reversed()
@@ -37,8 +48,6 @@ class PortfolioKnowledge {
                 .limit(3)
                 .map(Match::project)
                 .toList();
-
-        return ranked.isEmpty() ? projects : ranked;
     }
 
     private static Set<String> words(String text) {
