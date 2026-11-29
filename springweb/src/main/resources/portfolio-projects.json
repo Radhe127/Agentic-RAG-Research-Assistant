@@ -1,0 +1,38 @@
+[
+  {
+    "id": "research-assistant",
+    "title": "Agentic RAG Research Assistant",
+    "facts": "A conversational research assistant with a React and Vite frontend and a Java Spring Boot backend deployed on AWS EC2. Spring AI calls NVIDIA NIM through an OpenAI-compatible API. JWT protects the standalone application's user sessions. Supabase Postgres stores conversation history, and past turns are included in the model's context. The portfolio integration retrieves relevant public project summaries for guest questions.",
+    "keywords": ["agentic", "rag", "research", "assistant", "chat", "chatbot", "conversation", "inference", "nim", "supabase", "aws", "ec2"]
+  },
+  {
+    "id": "ai-interview",
+    "title": "AI Interview Evaluation Platform",
+    "facts": "A React and Vite interview practice app. An Express backend parses a PDF or text resume, creates interview context, and stores interview data in MongoDB. NVIDIA-hosted models analyze resumes, generate interview questions, evaluate individual answers, and generate a final scorecard with strengths and practical feedback. The app uses JWT sign-in and supports browser speech input and output.",
+    "keywords": ["interview", "interviews", "resume", "resumes", "scorecard", "questions", "evaluation", "evaluate", "feedback", "express", "mongodb", "speech", "ats"]
+  },
+  {
+    "id": "land-registry",
+    "title": "Land Registry",
+    "facts": "A land registry with Spring Boot REST APIs and a React frontend. Spring Data JPA models properties and ownership in PostgreSQL. The application supports land record registration, ownership verification, ownership transfers, and transfer history. Spring Security and JWT enforce role-based access for workflows such as verification.",
+    "keywords": ["land", "registry", "property", "properties", "ownership", "transfer", "transfers", "verification", "jpa", "hibernate", "rbac"]
+  },
+  {
+    "id": "sentiment-analysis",
+    "title": "Social Media Sentiment Analysis",
+    "facts": "A Codveda data science internship project that maps raw social media sentiment labels to positive, neutral, and negative. The Python notebook uses TF-IDF features and logistic regression in Scikit-learn. The README reports 79% accuracy on 147 held-out records from a 732-record dataset and includes a confusion matrix and classification report.",
+    "keywords": ["sentiment", "nlp", "classification", "accuracy", "evaluation", "evaluate", "python", "regression", "model", "tf", "idf", "codveda", "dataset"]
+  },
+  {
+    "id": "sorting-visualizer",
+    "title": "Sorting Visualizer",
+    "facts": "An interactive educational tool for exploring how sorting algorithms rearrange data. It uses a React and Vite frontend with a Java Spring Boot backend.",
+    "keywords": ["sorting", "sort", "visualizer", "visualization", "algorithms"]
+  },
+  {
+    "id": "job-app",
+    "title": "Job App",
+    "facts": "A Java Spring Boot project with REST APIs for browsing and managing job posts.",
+    "keywords": ["job", "jobs", "posts", "posting"]
+  }
+]

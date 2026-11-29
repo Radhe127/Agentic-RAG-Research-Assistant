@@ -98,6 +98,42 @@ Frontend runs on `http://localhost:5173`.
 | GET | `/api/chat/sessions/{id}/messages` | Bearer | Full message history of a session |
 | POST | `/api/chat/send` | Bearer | Send a message, get an AI reply, both are saved |
 
+## Portfolio guest chat
+
+The portfolio integration uses a separate, stateless endpoint that retrieves relevant
+public project notes and answers with the existing Spring AI model. Guest requests do
+not create accounts or save conversation history. The standalone chat requires JWT
+authentication.
+
+Enable the endpoint on the Spring Boot deployment using these environment settings.
+Use comma-separated exact origins if the portfolio has multiple domains.
+
+```dotenv
+PORTFOLIO_CHAT_ENABLED=true
+PORTFOLIO_CHAT_ALLOWED_ORIGINS=https://radhe-portfolio-mu.vercel.app
+PORTFOLIO_CHAT_REQUESTS_PER_MINUTE=20
+```
+
+The request limit is per application instance, with at most two model calls in flight.
+The route responds with HTTP 429 when either limit is reached. For public deployment,
+use a trusted HTTPS certificate and set a request body size limit and per-client rate
+limit for this route at the EC2 reverse proxy.
+
+Configure the portfolio's `VITE_PORTFOLIO_CHAT_URL` with the full HTTPS URL ending
+in `/api/portfolio/chat`, then rebuild the Vite frontend. Local development can use
+`http://localhost:8080/api/portfolio/chat` with the default localhost origin.
+
+```http
+POST /api/portfolio/chat
+Content-Type: application/json
+
+{"question":"How does Land Registry work?","previousQuestion":null}
+```
+
+The response contains an `answer` string and a `projectIds` array of related project
+IDs. Update `springweb/src/main/resources/portfolio-projects.json` when the
+portfolio changes. Keep its IDs aligned with the portfolio's `src/config.js`.
+
 ## Security notes
 
 - Passwords are hashed with BCrypt — never stored or logged in plain text.
