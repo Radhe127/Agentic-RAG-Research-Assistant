@@ -1,4 +1,4 @@
 Radheshyam Verma is a full-stack Java and applied AI developer based in Kushinagar, India. He is pursuing a B.Tech in Computer Science Engineering at United Institute of Technology, Prayagraj.
 His public portfolio focuses on Java, Spring Boot, React, REST APIs, Spring AI, PostgreSQL, and applied machine learning. His Codveda Technologies data science internship included a social media sentiment classifier built with Python, TF-IDF, and logistic regression.
 He is open to software engineering internships and project collaborations. Public contact links are radheverma569@outlook.com, https://github.com/Radhe127, and https://www.linkedin.com/in/radheshyam-verma.
-The portfolio homepage has a View résumé link and a Download PDF link.
+Visitors can use the Request résumé link on the portfolio homepage to draft an email requesting a copy.
